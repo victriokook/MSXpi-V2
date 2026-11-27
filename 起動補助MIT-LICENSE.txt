@@ -2,7 +2,8 @@ MIT License
 
 Copyright (c) 2026 Victrio Kook
 
-Applies only to Initialize-Usb.ps1, Launch-V2.ps1, and Update-V2Launcher.ps1
+Applies only to Initialize-Usb.ps1, Launch-V2.ps1, Update-V2Launcher.ps1,
+and scc-musixx-compat.tcl
 in this folder. It does not license MSXpi firmware, openMSX, BIOS ROMs,
 game software, SoundFonts, or the integrated firmware.
 

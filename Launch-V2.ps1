@@ -9,10 +9,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $installation = (Resolve-Path -LiteralPath $InstallRoot).Path
 $usbPath = (Resolve-Path -LiteralPath $UsbRoot).Path
-$binaryFolder = if ($LegacyMenu) { 'build/openmsx-disk-layout-fix' } else { 'build/openmsx-japanese-disk-rule' }
+$binaryFolder = if ($LegacyMenu) { 'build/openmsx-disk-layout-fix' } else { 'build/openmsx-fs-sr021' }
 $menuFile = if ($LegacyMenu) { 'build/msx-audio-menu/msxpi-menu-v2.rom' } else { 'build/japanese-menu/msxpi-menu-v2.rom' }
 $requiredFiles = @(
-    'start-direct.ps1','openmsx-direct.tcl','yrm55-timerb.tcl','bramble_media.py',
+    'scc-musixx-compat.tcl','start-direct.ps1','openmsx-direct.tcl','yrm55-timerb.tcl','bramble_media.py',
     'share/extensions/msxpi_direct_usb.xml',
     "$binaryFolder/openmsx.exe",
     "$binaryFolder/bramble_windows.dll",

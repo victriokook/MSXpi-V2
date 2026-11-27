@@ -25,3 +25,6 @@
 - https://github.com/digital-sound-antiques/emu8950
 - https://frs.badcoffee.info/tools.html
 - https://freepats.zenvoid.org/
+
+
+v1.2.0：FS-SR021はopenMSXのPanasonicマッパーを再利用し、公開調査の16KB SRAM・ミラー設定を参照。SCC-Musixxは原作者のスロット指定機能を利用する独自の版限定起動補助で、Tyfoon Softのプログラム自体は配布していません。

@@ -12,7 +12,13 @@
 
 [![全機能デモ](demo-poster.jpg)](https://youtu.be/RtqwO-JYKw8)
 
-## 公開版 v1.1.0 — 日本語対応完成版
+## 公開資料 v1.2.0 — APPS・直接版互換性更新
+
+2026年11月27日。APPSフォルダ選択、直接版のマッパーRAM128KBとSCC+併用、FS-SR021、SCC-Musixxの確認結果を更新しました。
+
+[今回の変更・起動条件](APPSと直接版の更新.md)・[APPS確認一覧](APPS確認一覧.md)をご覧ください。[資料・起動補助ZIP](MSXpi-V2-Guide-and-Launch-Helpers-v1.2.0.zip)も用意しています。今回の追加変更はWindows直接版向けで、実機向けUF2には未反映です。
+
+## 以前の更新 v1.1.0 — 日本語対応版
 
 2026年11月27日更新。ROM・DISKの日本語／長いファイル名、DISK欄と1〜9・Dの有無表示に対応しました。本編は `作品名DISK1.DSK`〜`作品名DISK9.DSK`、データは `MSXPI/SAVE/作品名DISKD.DSK` です。
 
