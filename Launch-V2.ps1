@@ -3,18 +3,21 @@ param(
     [Parameter(Mandatory=$true)][string]$UsbRoot,
     [ValidateSet(64,128)][int]$MainRamKiB = 64,
     [switch]$UnexpandedRom1,
+    [switch]$LegacyMenu,
     [switch]$CheckOnly
 )
 $ErrorActionPreference = 'Stop'
 $installation = (Resolve-Path -LiteralPath $InstallRoot).Path
 $usbPath = (Resolve-Path -LiteralPath $UsbRoot).Path
+$binaryFolder = if ($LegacyMenu) { 'build/openmsx-disk-layout-fix' } else { 'build/openmsx-japanese-disk-rule' }
+$menuFile = if ($LegacyMenu) { 'build/msx-audio-menu/msxpi-menu-v2.rom' } else { 'build/japanese-menu/msxpi-menu-v2.rom' }
 $requiredFiles = @(
     'start-direct.ps1','openmsx-direct.tcl','yrm55-timerb.tcl','bramble_media.py',
     'share/extensions/msxpi_direct_usb.xml',
-    'build/openmsx-disk-layout-fix/openmsx.exe',
-    'build/openmsx-disk-layout-fix/bramble_windows.dll',
-    'build/openmsx-disk-layout-fix/standalone-gm-bramble.elf',
-    'build/msx-audio-menu/msxpi-menu-v2.rom',
+    "$binaryFolder/openmsx.exe",
+    "$binaryFolder/bramble_windows.dll",
+    "$binaryFolder/standalone-gm-bramble.elf",
+    $menuFile,
     'upstream/MSXpi_typeA/disk/disk.bin'
 )
 $missing = @($requiredFiles | Where-Object { !(Test-Path -LiteralPath (Join-Path $installation $_) -PathType Leaf) })
@@ -32,4 +35,6 @@ if ($MainRamKiB -eq 128) {
         throw 'Apply Update-V2Launcher.ps1 before using the old launcher with 128 KiB.'
     }
 }
-& (Join-Path $installation 'start-direct.ps1') -UsbRoot $usbPath -MainRamKiB $MainRamKiB -UnexpandedRom1:$UnexpandedRom1
+$launchArgs = @{ UsbRoot = $usbPath; MainRamKiB = $MainRamKiB; UnexpandedRom1 = $UnexpandedRom1 }
+if ($LegacyMenu) { $launchArgs.LegacyMenu = $true }
+& (Join-Path $installation 'start-direct.ps1') @launchArgs
